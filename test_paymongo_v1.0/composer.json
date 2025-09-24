@@ -1,0 +1,17 @@
+{
+    "name": "thispc/test_paymongo",
+    "autoload": {
+        "psr-4": {
+            "Thispc\\TestPaymongo\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Gerald Manatad",
+            "email": "gerald.manatad@evsu.edu.ph"
+        }
+    ],
+    "require": {
+        "guzzlehttp/guzzle": "^7.9"
+    }
+}

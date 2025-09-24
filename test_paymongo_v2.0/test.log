@@ -1,0 +1,52 @@
+Invalid JSON payload: Syntax error
+
+
+
+$response = $client->request('POST', 'https://api.paymongo.com/v1/payment_methods', [
+    'body' => '{
+    "data":
+        {"attributes":
+                {"details": {
+                        "card_number":"4343434343434345",
+                        "exp_month":6,
+                        "exp_year":25,
+                        "cvc":123
+                    },
+                    "billing":{
+                        "name":"TEST C. MANATAD",
+                        "email":"test@gmail.com",
+                        "phone":"09123456789"
+                    },
+                    "type":"card" //card, gcash, grab_pay, paymaya
+                }
+        }
+    }',
+    'headers' => [
+            'Content-Type' => 'application/json',
+            'accept' => 'application/json',
+            'authorization' => 'Basic c2tfdGVzdF9pclhIZkZFZXBuWXY1MkdNRkxlcGJoTTY6',
+    ],
+]);
+
+//echo $response->getBody();
+
+
+
+$response = $client->request('POST', 'https://api.paymongo.com/v1/payment_intents/pi_aXcj3xkhuSpYFKTWq5hyG6QC/attach', [
+  'body' => '{"data":{"attributes":{"payment_method":"pm_eaRVg21ZsmwufXuJSG738y3n","return_url":"https://dashboard.paymongo.com/payments/pay_DmPLUobp1vF37qHnyMobSRfk"}}}',
+  'headers' => [
+    'accept' => 'application/json',
+    'authorization' => 'Basic c2tfdGVzdF9pclhIZkZFZXBuWXY1MkdNRkxlcGJoTTY6',
+    'content-type' => 'application/json',
+  ],
+]);
+
+$responseBody = $response->getBody()->getContents();
+$responseData = json_decode($responseBody, true);
+
+if (isset($responseData['data']['attributes']['pay_id'])) {
+    $payId = $responseData['data']['attributes']['pay_id'];
+    //echo 'Pay ID: ' . $payId;
+} else {
+   // echo 'Pay ID not found in response.';
+}
